@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: crack-app
-          image: DOCKERHUB_USER/crack-severity-pwa:1.0
+          image: enflamera/crack-severity-pwa:1.0
           imagePullPolicy: Always
           ports:
             - containerPort: 8000

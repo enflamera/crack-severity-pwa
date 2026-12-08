@@ -19,9 +19,21 @@ model = models.get(META["model"], num_classes=len(CLASSES), checkpoint_path=str(
 LOCK = threading.Lock()
 COLORS = {0: (0, 200, 0), 1: (255, 165, 0), 2: (220, 0, 0)}
 ADVICE = {
-    "ringan": "Retak halus. Pantau berkala; pertimbangkan sealing permukaan.",
-    "sedang": "Retak sedang. Disarankan inspeksi lanjutan dan perbaikan (mis. injeksi epoksi).",
-    "berat": "Retak berat. Segera lakukan evaluasi struktural oleh ahli.",
+    "ringan": [
+        "Retak ringan adalah retak yang sangat halus, sering disebut retak rambut. Garisnya tipis dan biasanya hanya terlihat jelas dari jarak dekat. Pada umumnya retak seperti ini muncul di permukaan karena beton menyusut saat mengering, perubahan suhu, atau proses pengerjaan permukaan yang kurang sempurna.",
+        "Dalam kebanyakan kasus retak ringan belum mengurangi kekuatan struktur. Risikonya ada pada jangka panjang: air hujan dan kelembapan bisa masuk perlahan lewat celah tersebut, sehingga permukaan lebih cepat kusam, berlumut, atau mengelupas bila dibiarkan bertahun-tahun.",
+        "Langkah yang disarankan adalah memantau secara berkala. Foto retak dari sudut dan jarak yang sama setiap beberapa bulan, lalu bandingkan apakah makin panjang atau melebar. Bila retak ada di area yang sering terkena air, permukaannya bisa dilapisi sealant atau cat pelapis anti-rembes untuk mencegah air masuk."
+    ],
+    "sedang": [
+        "Retak sedang sudah terlihat jelas dengan mata telanjang dan lebarnya lebih besar daripada retak rambut. Retak seperti ini bisa disebabkan oleh susut beton yang tertahan, beban yang berulang, perbedaan suhu yang besar, atau penurunan tanah yang kecil.",
+        "Pada tingkat ini air, udara lembap, dan zat penyebab karat sudah lebih mudah menembus sampai ke tulangan baja di dalam beton. Bila tulangan berkarat, volumenya mengembang dan mendorong beton dari dalam sehingga retak makin lebar dan bagian beton bisa terkelupas. Karena itu retak sedang tidak sebaiknya dibiarkan terlalu lama.",
+        "Langkah yang disarankan adalah inspeksi lanjutan untuk mencari penyebab retak: apakah retaknya masih bertambah, apakah ada bekas rembesan atau noda karat, dan apakah posisinya di elemen penahan beban seperti balok atau kolom. Perbaikan yang umum dipakai adalah injeksi epoksi atau grouting agar celah tertutup rapat dan tulangan terlindungi. Sebaiknya lakukan oleh tukang atau kontraktor yang berpengalaman."
+    ],
+    "berat": [
+        "Retak berat adalah retak yang lebar dan jelas terlihat, kadang diikuti tanda lain seperti beton yang pecah atau lepas, tulangan yang tampak berkarat, noda rembesan, bagian yang melendut, atau retak yang menyambung panjang dan bercabang. Tingkat kerusakan seperti ini umumnya berkaitan dengan beban berlebih, kerusakan akibat karat tulangan, atau pergerakan struktur yang cukup besar.",
+        "Retak berat berpotensi mengurangi kemampuan beton menahan beban dan mempercepat kerusakan karena air dan udara dapat masuk bebas ke dalam struktur. Bila retak berada di balok, kolom, pelat lantai, atau dinding penahan, kondisi ini bisa membahayakan keselamatan penghuni atau pengguna bangunan.",
+        "Langkah yang disarankan adalah segera meminta evaluasi dari ahli struktur atau insinyur sipil. Selama menunggu, batasi penggunaan area yang bersangkutan, hindari menambah beban, dan jangan menambal permukaan saja tanpa mengetahui penyebabnya. Perkuatan atau perbaikan struktural baru dapat ditentukan setelah pemeriksaan langsung."
+    ],
 }
 
 app = FastAPI(title="Klasifikasi Keparahan Retak Beton")

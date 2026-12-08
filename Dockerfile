@@ -15,6 +15,9 @@ RUN pip install torch==1.13.1 torchvision==0.14.1 --extra-index-url https://down
 COPY requirements.txt .
 RUN pip install -r requirements.txt && pip install --no-deps super-gradients==3.7.1 && pip install --force-reinstall --no-deps opencv-python-headless
 
+COPY fix_execstack.py /tmp/fix_execstack.py
+RUN python /tmp/fix_execstack.py && python -c "import onnxruntime; print(onnxruntime.__version__)"
+
 COPY best.pth meta.json app.py ./
 COPY static ./static
 

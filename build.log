@@ -1,0 +1,64 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 867B 0.0s done
+#1 DONE 0.1s
+
+#2 [auth] library/python:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.9-slim
+#3 DONE 1.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 140B 0.0s done
+#4 DONE 0.1s
+
+#5 [ 1/10] FROM docker.io/library/python:3.9-slim@sha256:2d97f6910b16bd338d3060f261f53f144965f755599aab1acda1e13cf1731b1b
+#5 resolve docker.io/library/python:3.9-slim@sha256:2d97f6910b16bd338d3060f261f53f144965f755599aab1acda1e13cf1731b1b 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 957B 0.1s done
+#6 DONE 0.1s
+
+#7 [ 2/10] RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [ 3/10] WORKDIR /app
+#8 CACHED
+
+#9 [ 4/10] RUN pip install torch==1.13.1 torchvision==0.14.1 --extra-index-url https://download.pytorch.org/whl/cpu
+#9 CACHED
+
+#10 [ 5/10] COPY requirements.txt .
+#10 CACHED
+
+#11 [ 6/10] RUN pip install -r requirements.txt && pip install --no-deps super-gradients==3.7.1 && pip install --force-reinstall --no-deps opencv-python-headless
+#11 CACHED
+
+#12 [ 7/10] COPY fix_execstack.py /tmp/fix_execstack.py
+#12 DONE 0.1s
+
+#13 [ 8/10] RUN python /tmp/fix_execstack.py && python -c "import onnxruntime; print(onnxruntime.__version__)"
+#13 0.385 patched /usr/local/lib/python3.9/site-packages/onnxruntime/capi/onnxruntime_pybind11_state.cpython-39-x86_64-linux-gnu.so
+#13 0.532 1.15.0
+#13 DONE 0.6s
+
+#14 [ 9/10] COPY best.pth meta.json app.py ./
+#14 DONE 0.5s
+
+#15 [10/10] COPY static ./static
+#15 DONE 0.0s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 17.3s done
+#16 exporting manifest sha256:588b4112f8e83f6d58dc2b23d884d21edb1f112d480560f48f1afd0af670a592 0.0s done
+#16 exporting config sha256:e0fe677ba652bdc94fbb1c03ddb25d0fa76c434a3ad7dfbcac96460219967022 0.0s done
+#16 exporting attestation manifest sha256:b1affc34bea7c344e3c1fd4db77717fc6a31658eb79c63bbc2df8cd39fa16d00 0.0s done
+#16 exporting manifest list sha256:2418fdb9d7bf4fb388597eac493e9c95a0c0b1d9bf8eb5da181b8989b45cd280 0.0s done
+#16 naming to USERNAME/crack-severity-pwa:1.0 done
+#16 unpacking to USERNAME/crack-severity-pwa:1.0
+#16 unpacking to USERNAME/crack-severity-pwa:1.0 3.0s done
+#16 DONE 20.5s
