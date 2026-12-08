@@ -1,0 +1,12 @@
+{
+  "model": "yolo_nas_s",
+  "classes": [
+    "ringan",
+    "sedang",
+    "berat"
+  ],
+  "thresholds_px": [
+    5.631332715352376,
+    6.377426465352376
+  ]
+}
